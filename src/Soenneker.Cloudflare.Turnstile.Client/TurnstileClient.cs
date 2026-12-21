@@ -11,7 +11,7 @@ namespace Soenneker.Cloudflare.Turnstile.Client;
 public sealed class TurnstileClient : ITurnstileClient
 {
     private readonly IHttpClientCache _httpClientCache;
-    private readonly string _cacheKey = $"{nameof(TurnstileClient)}:{Guid.NewGuid():N}";
+    private readonly string _cacheKey = Guid.NewGuid().ToString("N");
 
     public TurnstileClient(IHttpClientCache httpClientCache)
     {
