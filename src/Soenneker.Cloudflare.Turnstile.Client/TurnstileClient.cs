@@ -11,7 +11,7 @@ namespace Soenneker.Cloudflare.Turnstile.Client;
 public sealed class TurnstileClient : ITurnstileClient
 {
     private readonly IHttpClientCache _httpClientCache;
-    private readonly string _cacheKey = Guid.NewGuid().ToString("N");
+    private readonly string _cacheKey = CreateCacheKey();
 
     public TurnstileClient(IHttpClientCache httpClientCache)
     {
@@ -21,6 +21,13 @@ public sealed class TurnstileClient : ITurnstileClient
     public ValueTask<HttpClient> Get(CancellationToken cancellationToken = default)
     {
         return _httpClientCache.Get(_cacheKey, cancellationToken: cancellationToken);
+    }
+
+    private static string CreateCacheKey()
+    {
+        Span<byte> bytes = stackalloc byte[16];
+        Guid.NewGuid().TryWriteBytes(bytes);
+        return System.Buffers.Text.Base64Url.EncodeToString(bytes);
     }
 
     public void Dispose()
